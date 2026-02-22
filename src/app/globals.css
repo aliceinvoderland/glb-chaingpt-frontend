@@ -1,0 +1,120 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #0a0b1a;
+  --bg-secondary: #0f1128;
+  --bg-card: #141630;
+  --bg-input: #1a1f42;
+  --border: #2a2f5a;
+  --accent: #6474f5;
+  --accent-glow: rgba(100, 116, 245, 0.3);
+  --gold: #fbbf24;
+  --text-primary: #f0f2ff;
+  --text-secondary: #8b93c9;
+  --text-muted: #4a5180;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html, body {
+  height: 100%;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Space Grotesk', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Glow effects */
+.glow-accent {
+  box-shadow: 0 0 20px var(--accent-glow), 0 0 40px rgba(100, 116, 245, 0.1);
+}
+.glow-text {
+  text-shadow: 0 0 20px rgba(100, 116, 245, 0.5);
+}
+.glow-gold {
+  box-shadow: 0 0 15px rgba(251, 191, 36, 0.3);
+}
+
+/* Gradient border */
+.gradient-border {
+  background: linear-gradient(var(--bg-card), var(--bg-card)) padding-box,
+              linear-gradient(135deg, #6474f5, #a78bfa, #6474f5) border-box;
+  border: 1px solid transparent;
+}
+
+/* Background grid */
+.bg-grid {
+  background-color: var(--bg-primary);
+  background-image: radial-gradient(circle, #4f55ea15 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Chat bubble animations */
+@keyframes messageIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.message-enter {
+  animation: messageIn 0.35s ease-out forwards;
+}
+
+/* Typing dots */
+@keyframes dotBounce {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
+  40% { transform: translateY(-6px); opacity: 1; }
+}
+
+.typing-dot:nth-child(1) { animation: dotBounce 1.2s 0s infinite; }
+.typing-dot:nth-child(2) { animation: dotBounce 1.2s 0.15s infinite; }
+.typing-dot:nth-child(3) { animation: dotBounce 1.2s 0.3s infinite; }
+
+/* Shimmer loading */
+@keyframes shimmer {
+  from { background-position: -200% center; }
+  to { background-position: 200% center; }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, transparent 25%, rgba(100,116,245,0.15) 50%, transparent 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Pulse ring */
+@keyframes pingRing {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+
+.ping-ring::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid currentColor;
+  animation: pingRing 1.5s ease-out infinite;
+}
